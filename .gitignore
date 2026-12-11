@@ -21,6 +21,16 @@ anaconda_projects/
 # Large Kaggle CSV datasets (exceeding standard GitHub file size limits)
 Lab08/train.csv
 Lab08/test.csv
+Lab09/Reviews.csv
+
+# Environment secrets & Node dependencies
+.env
+**/.env
+node_modules/
+**/node_modules/
+
+# Agent local memory notes
+MEMORY.md
 
 # Exclude non-deliverable documents & presentations
 *.pptx
