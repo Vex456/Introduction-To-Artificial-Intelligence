@@ -7,8 +7,8 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
 const { SERPER_API_KEY, GROQ_API_KEY, GEMINI_API_KEY } = process.env;
-const GROQ_MODEL = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const GROQ_MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
 
 // 1) Serper (Google Search results)
 async function searchSerper(topic) {
@@ -60,10 +60,13 @@ async function askGroq(prompt) {
 
 // 3) Google Gemini API
 async function askGemini(prompt) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
   const res = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "X-goog-api-key": GEMINI_API_KEY,
+    },
     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
   });
   if (!res.ok) throw new Error("Gemini error: " + res.status + " " + (await res.text()));
